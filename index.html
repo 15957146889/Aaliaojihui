@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaliaojihui | 算法与编程</title>
+    <meta name="description" content="Aaliaojihui的个人主页，提供洛谷和AcWing平台入口。">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        luogu: '#E74C3C', // 洛谷红
+                        acwing: '#007BFF', // AcWing蓝
+                        dark: '#0f172a',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* 动态背景粒子效果模拟 */
+        .bg-gradient-animate {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .link-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .link-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .icon-glow:hover {
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+        }
+    </style>
+</head>
+<body class="bg-gradient-animate min-h-screen flex flex-col relative">
+
+    <!-- 背景装饰元素 -->
+    <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+
+    <!-- 导航栏 -->
+    <nav class="w-full py-6 px-4 sm:px-8 flex justify-between items-center z-10">
+        <div class="text-2xl font-bold tracking-wider text-white flex items-center gap-2">
+            <i class="fas fa-code text-indigo-400"></i>
+            <span>Aaliaojihui</span>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition-colors">首页</a>
+            <a href="#links" class="hover:text-white transition-colors">平台入口</a>
+            <a href="#about" class="hover:text-white transition-colors">关于</a>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 relative z-10 py-12">
+        
+        <!-- 头部介绍 -->
+        <div class="text-center mb-16 max-w-2xl mx-auto animate-fade-in-up">
+            <div class="inline-block p-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 mb-6">
+                <img src="https://picsum.photos/200/200?grayscale&random=10" alt="Aaliaojihui的头像" class="w-24 h-24 rounded-full border-4 border-slate-900 object-cover">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+                Hello, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Aaliaojihui</span>
+            </h1>
+            <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+                热爱算法，专注编程。在这里记录我的刷题历程与技术成长。
+            </p>
+        </div>
+
+        <!-- 核心链接卡片区域 -->
+        <section id="links" class="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+            
+            <!-- 洛谷链接卡片 -->
+            <a href="https://www.luogu.com.cn" target="_blank" class="group link-card glass-card rounded-2xl p-8 flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-16 h-16 bg-red-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500 transition-colors duration-300">
+                    <i class="fas fa-fire text-3xl text-red-500 group-hover:text-white icon-glow"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">洛谷 Luogu</h2>
+                <p class="text-gray-400 text-sm mb-6">
+                    国内领先的在线评测系统，拥有丰富的题库和活跃的社区氛围。
+                </p>
+                <div class="mt-auto w-full py-2 px-4 rounded-lg border border-red-500/30 text-red-400 group-hover:bg-red-500 group-hover:text-white transition-all duration-300 font-medium">
+                    访问主页 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- AcWing链接卡片 -->
+            <a href="https://www.acwing.com" target="_blank" class="group link-card glass-card rounded-2xl p-8 flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-500 transition-colors duration-300">
+                    <i class="fas fa-laptop-code text-3xl text-blue-500 group-hover:text-white icon-glow"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">AcWing</h2>
+                <p class="text-gray-400 text-sm mb-6">
+                    专注于算法学习与竞赛提升，提供高质量的视频教程与题目解析。
+                </p>
+                <div class="mt-auto w-full py-2 px-4 rounded-lg border border-blue-500/30 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 font-medium">
+                    开始学习 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- 额外信息/状态 -->
+        <section id="about" class="mt-20 w-full max-w-3xl mx-auto px-4">
+            <div class="glass-card rounded-xl p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-gray-300 text-sm">当前状态：正在刷题中...</span>
+                </div>
+                <div class="flex gap-4 text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fas fa-envelope text-xl"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-8 text-center text-gray-500 text-sm relative z-10">
+        <p>&copy; 2026 Aaliaojihui. All rights reserved.</p>
+        <p class="mt-2 text-xs opacity-60">Built with HTML, TailwindCSS & Love for Algorithms.</p>
+    </footer>
+
+    <!-- 简单的交互脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 添加简单的入场动画类
+            const elements = document.querySelectorAll('.animate-fade-in-up');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = `all 0.8s ease-out ${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+
+            // 鼠标跟随效果（可选，增加科技感）
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const bg = document.body;
+                // 轻微移动背景渐变位置
+                bg.style.backgroundPosition = `${x * 50}% ${y * 50}%`;
+            });
+        });
+    </script>
+</body>
+</html>
